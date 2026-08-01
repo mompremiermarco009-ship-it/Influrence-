@@ -1,0 +1,67 @@
+/* ===========================================
+   MENU – panneau de navigation (trois barres)
+=========================================== */
+.menu-toggle {
+  position: fixed; top: 25px; left: 25px;
+  width: 60px; height: 60px; border-radius: 50%;
+  border: none; cursor: pointer;
+  background: var(--glass); backdrop-filter: blur(20px);
+  color: white; font-size: 20px;
+  transition: transform 0.4s, background 0.4s;
+  z-index: 100000;
+}
+.menu-toggle:hover { transform: scale(1.1); background: var(--primary); }
+
+.menu-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s;
+  z-index: 100001;
+}
+.menu-overlay.open { opacity: 1; visibility: visible; }
+
+.menu-panel {
+  position: fixed; top: 0; left: 0; height: 100%;
+  width: min(320px, 85%);
+  background: linear-gradient(180deg, #0b0b1e, #14142f);
+  box-shadow: 20px 0 60px rgba(0,0,0,0.5);
+  transform: translateX(-100%);
+  transition: transform 0.45s ease;
+  z-index: 100002;
+  padding: 40px 30px;
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.menu-panel.open { transform: translateX(0); }
+
+.menu-close {
+  align-self: flex-end;
+  background: none; border: none; color: #ccc;
+  font-size: 1.3rem; cursor: pointer; margin-bottom: 20px;
+}
+.menu-close:hover { color: white; }
+
+.menu-panel h2 {
+  font-family: var(--font-title); color: white;
+  font-size: 1.7rem; margin-bottom: 8px;
+}
+.menu-panel .menu-subtitle {
+  font-family: var(--font-quote); color: #ffb2cf;
+  font-size: 1rem; margin-bottom: 30px;
+}
+
+.menu-panel nav { display: flex; flex-direction: column; gap: 6px; }
+.menu-panel nav a {
+  color: #ddd; text-decoration: none;
+  padding: 14px 16px; border-radius: 12px;
+  font-family: var(--font-text); font-size: 0.98rem;
+  transition: background 0.3s, color 0.3s;
+}
+.menu-panel nav a:hover, .menu-panel nav a.active {
+  background: rgba(255,77,136,0.18); color: white;
+}
+.menu-panel .menu-divider {
+  height: 1px; background: rgba(255,255,255,0.1);
+  margin: 20px 0;
+}
