@@ -1,0 +1,38 @@
+/* ===========================================
+   ADMIN.CSS – utilisé uniquement par admin-server.js (local)
+=========================================== */
+.admin-card { padding: 42px; margin-bottom: 34px; }
+.admin-card h2 { margin-bottom: 22px; }
+.admin-card label { margin: 22px 0 8px; }
+.admin-card label:first-of-type { margin-top: 6px; }
+.admin-card input, .admin-card textarea, .admin-card select { padding: 15px 16px; }
+.admin-card textarea { min-height: 130px; }
+.admin-card button[type=submit] { margin-top: 30px; padding: 15px 32px; }
+
+.chapter-block { border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 32px 28px; margin-top: 32px; position: relative; background: rgba(255,255,255,0.03); }
+.chapter-block .chapter-num { position: absolute; top: -15px; left: 24px; background: var(--gradient-primary); color: white; font-size: 0.8rem; font-weight: 600; padding: 5px 16px; border-radius: 999px; }
+.chapter-block .remove-chapter { position: absolute; top: 18px; right: 18px; background: rgba(255,90,90,0.2); color: #ff9a9a; border: none; border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 0.9rem; }
+.add-chapter-btn { margin-top: 26px; background: rgba(255,255,255,0.08); border: 1px dashed rgba(255,255,255,0.3); color: #ddd; padding: 16px 24px; border-radius: 40px; cursor: pointer; font-family: var(--font-text); width: 100%; font-size: 1rem; }
+.add-chapter-btn:hover { background: rgba(255,77,136,0.15); border-color: var(--primary); color: white; }
+
+.image-field { margin-top: 10px; }
+.image-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.image-tab { flex: 1; padding: 10px; text-align: center; border-radius: 10px; cursor: pointer; font-size: 0.85rem; background: rgba(255,255,255,0.06); border: 1px solid transparent; color: #ccc; }
+.image-tab.active { background: rgba(255,77,136,0.18); border-color: var(--primary); color: white; }
+.file-drop { border: 1px dashed rgba(255,255,255,0.3); border-radius: 12px; padding: 22px; text-align: center; cursor: pointer; background: rgba(255,255,255,0.04); display: block; }
+.file-drop:hover { border-color: var(--primary); }
+.file-drop input[type=file] { display: none; }
+.file-drop .file-drop-label { font-size: 0.85rem; opacity: 0.8; }
+.file-preview { margin-top: 14px; max-width: 180px; max-height: 120px; border-radius: 10px; display: none; object-fit: cover; }
+.reuse-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; max-height: 220px; overflow-y: auto; padding: 4px; }
+.reuse-grid.active { display: grid; }
+.reuse-grid .reuse-thumb { position: relative; cursor: pointer; border-radius: 10px; overflow: hidden; border: 2px solid transparent; height: 70px; }
+.reuse-grid .reuse-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reuse-grid .reuse-thumb.selected { border-color: var(--primary); }
+.reuse-empty { opacity: 0.55; font-size: 0.85rem; text-align: center; padding: 20px; grid-column: 1/-1; }
+
+.story-publish-btn { padding: 8px 18px; border: none; border-radius: 30px; cursor: pointer; background: var(--gradient-primary); color: white; font-weight: 600; font-size: 0.85rem; }
+.story-publish-btn:disabled { opacity: 0.5; cursor: wait; }
+.story-publish-status { font-size: 0.8rem; opacity: 0.85; }
+.story-publish-status.ok { color: #7CFFB2; }
+.story-publish-status.err { color: #FF8A8A; }

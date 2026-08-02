@@ -1,0 +1,20 @@
+[
+  {
+    "id": "toto",
+    "category": "blague",
+    "title": "Toto",
+    "author": "Mr Marco",
+    "dedication": "Dédiée au public ",
+    "description": "Toto et sa maîtresse ",
+    "cover": "/assets/images/uploads/1785646712166-1000059528.jpg",
+    "music": "",
+    "chapters": [
+      {
+        "title": "Le retard",
+        "quote": " \"L'excuse la plus créative est toujours la moins crédible.\" — Proverbe de cour d'école",
+        "image": "/assets/images/uploads/1785646712183-1000059528.jpg",
+        "content": "\r\nLa maîtresse : \"Toto, pourquoi arrives-tu encore en retard ?\"\r\nToto : \"Parce que j'ai croisé un lion dans la rue.\"\r\nLa maîtresse : \"Mais voyons, il n'y a pas de lions en ville !\"\r\nToto : \"Oui, alors j'ai fait un détour par le zoo.\""
+      }
+    ]
+  }
+]
