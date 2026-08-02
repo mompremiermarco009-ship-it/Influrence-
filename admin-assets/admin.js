@@ -57,8 +57,14 @@ function handleUpload(input, fieldId) {
   }
 }
 
+function escForHtml(s) {
+  return (s || '').toString()
+    .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 let chapterSeq = 0;
-function addChapter() {
+function addChapter(prefill) {
   chapterSeq++;
   const id = chapterSeq;
   const fieldId = 'chapter' + id;
@@ -66,13 +72,19 @@ function addChapter() {
   wrap.className = 'chapter-block';
   wrap.id = 'chapter-' + id;
   wrap.dataset.chapterId = id;
+  const p = prefill || {};
+  const titleVal = escForHtml(p.title);
+  const quoteVal = escForHtml(p.quote);
+  const contentVal = escForHtml(p.content);
+  const imageVal = escForHtml(p.image);
+  const hasImage = !!p.image;
   wrap.innerHTML = `
     <span class="chapter-num">Chapitre</span>
     <button type="button" class="remove-chapter" onclick="removeChapter(${id})"><i class="fa-solid fa-xmark"></i></button>
     <label>Titre du chapitre</label>
-    <input type="text" name="chapterTitle_${id}" placeholder="Titre du chapitre" required>
+    <input type="text" name="chapterTitle_${id}" placeholder="Titre du chapitre" value="${titleVal}" required>
     <label>Citation (optionnel)</label>
-    <input type="text" name="chapterQuote_${id}" placeholder="Une citation affichée en haut du chapitre">
+    <input type="text" name="chapterQuote_${id}" placeholder="Une citation affichée en haut du chapitre" value="${quoteVal}">
     <label>Image du chapitre</label>
     <div class="image-field" id="imgfield-${fieldId}">
       <div class="image-tabs">
@@ -81,14 +93,14 @@ function addChapter() {
       </div>
       <label class="file-drop" id="dropzone-${fieldId}">
         <input type="file" accept="image/*" name="chapterImageFile_${id}" onchange="handleUpload(this, '${fieldId}')">
-        <div class="file-drop-label"><i class="fa-solid fa-image"></i> Importer une image pour ce chapitre</div>
+        <div class="file-drop-label"><i class="fa-solid fa-image"></i> ${hasImage ? "Importer pour remplacer (sinon l'image actuelle est gardée)" : 'Importer une image pour ce chapitre'}</div>
       </label>
       <div class="reuse-grid" id="reusegrid-${fieldId}"></div>
-      <input type="hidden" id="reuseval-${fieldId}" name="chapterImageReuse_${id}" value="">
-      <img class="file-preview" id="preview-${fieldId}">
+      <input type="hidden" id="reuseval-${fieldId}" name="chapterImageReuse_${id}" value="${imageVal}">
+      <img class="file-preview" id="preview-${fieldId}" ${hasImage ? `src="${imageVal}" style="display:block"` : ''}>
     </div>
     <label>Contenu</label>
-    <textarea name="chapterContent_${id}" placeholder="&lt;p&gt;Le texte du chapitre...&lt;/p&gt;" required></textarea>
+    <textarea name="chapterContent_${id}" placeholder="&lt;p&gt;Le texte du chapitre...&lt;/p&gt;" required>${contentVal}</textarea>
   `;
   document.getElementById('chapters-container').appendChild(wrap);
   updateChapterIds();
@@ -136,5 +148,13 @@ async function publishStory(btn) {
 }
 
 
-// démarre le formulaire de création avec un premier chapitre
-if (document.getElementById('chapters-container')) addChapter();
+// démarre le formulaire : pré-remplit les chapitres existants en mode édition,
+// sinon démarre avec un premier chapitre vide en mode création
+const editStory = window.__EDIT_STORY__ || null;
+if (document.getElementById('chapters-container')) {
+  if (editStory && Array.isArray(editStory.chapters) && editStory.chapters.length) {
+    editStory.chapters.forEach(ch => addChapter(ch));
+  } else {
+    addChapter();
+  }
+}

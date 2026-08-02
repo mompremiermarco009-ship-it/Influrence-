@@ -31,6 +31,7 @@
 .reuse-grid .reuse-thumb.selected { border-color: var(--primary); }
 .reuse-empty { opacity: 0.55; font-size: 0.85rem; text-align: center; padding: 20px; grid-column: 1/-1; }
 
+.story-edit-btn { padding: 8px 18px; border-radius: 30px; font-weight: 600; font-size: 0.85rem; text-decoration: none; color: #fff; background: rgba(140,150,255,0.25); border: 1px solid rgba(140,150,255,0.4); display: inline-block; }
 .story-publish-btn { padding: 8px 18px; border: none; border-radius: 30px; cursor: pointer; background: var(--gradient-primary); color: white; font-weight: 600; font-size: 0.85rem; }
 .story-publish-btn:disabled { opacity: 0.5; cursor: wait; }
 .story-publish-status { font-size: 0.8rem; opacity: 0.85; }
